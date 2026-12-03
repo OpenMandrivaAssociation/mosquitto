@@ -105,8 +105,12 @@ Development files for the Mosquitto MQTT C++ library
 
 %install
 %ninja_install -C build
+# 2.1 ships the broker config as an example. Use that as the default config.
+cp -a %{buildroot}%{_sysconfdir}/mosquitto/mosquitto.conf.example \
+	%{buildroot}%{_sysconfdir}/mosquitto/mosquitto.conf
 
 %files
+%{_bindir}/mosquitto
 %{_bindir}/mosquitto_ctrl
 %{_bindir}/mosquitto_db_dump
 %{_bindir}/mosquitto_passwd
@@ -121,10 +125,10 @@ Development files for the Mosquitto MQTT C++ library
 %{_libdir}/mosquitto_sparkplug_aware.so
 %dir %{_sysconfdir}/mosquitto
 %{_sysconfdir}/mosquitto/aclfile.example
-%{_sysconfdir}/mosquitto/mosquitto.conf
+%config(noreplace) %{_sysconfdir}/mosquitto/mosquitto.conf
+%{_sysconfdir}/mosquitto/mosquitto.conf.example
 %{_sysconfdir}/mosquitto/pskfile.example
 %{_sysconfdir}/mosquitto/pwfile.example
-%{_sbindir}/mosquitto
 %{_mandir}/man1/mosquitto_ctrl.1*
 %{_mandir}/man1/mosquitto_ctrl_dynsec.1*
 %{_mandir}/man1/mosquitto_ctrl_shell.1*
@@ -135,6 +139,7 @@ Development files for the Mosquitto MQTT C++ library
 %{_mandir}/man1/mosquitto_sub.1*
 %{_mandir}/man3/libmosquitto.3*
 %{_mandir}/man5/mosquitto.conf.5*
+%{_mandir}/man7/mosquitto.7*
 %{_mandir}/man7/mosquitto-tls.7*
 %{_mandir}/man7/mqtt.7*
 %{_mandir}/man8/mosquitto.8*
