@@ -16,6 +16,7 @@ Source0:	https://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
 BuildRequires:	cmake ninja
 BuildRequires:	pkgconfig(libcares)
 BuildRequires:	pkgconfig(openssl)
+BuildRequires:	uthash-devel
 BuildRequires:	pkgconfig(libcjson)
 BuildRequires:	pkgconfig(sqlite3)
 BuildRequires:	pkgconfig(systemd)
