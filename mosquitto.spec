@@ -17,6 +17,7 @@ BuildRequires:	cmake ninja
 BuildRequires:	pkgconfig(libcares)
 BuildRequires:	pkgconfig(openssl)
 BuildRequires:	pkgconfig(libcjson)
+BuildRequires:	pkgconfig(sqlite3)
 BuildRequires:	pkgconfig(systemd)
 BuildRequires:	xsltproc
 BuildRequires:	docbook-style-xsl
@@ -67,6 +68,7 @@ Development files for the Mosquitto MQTT library
 %{_includedir}/mosquitto_broker.h
 %{_includedir}/mosquitto_plugin.h
 %{_includedir}/mqtt_protocol.h
+%{_includedir}/mosquitto/
 %{_libdir}/libmosquitto.so
 %{_libdir}/pkgconfig/libmosquitto.pc
 
@@ -88,6 +90,9 @@ Development files for the Mosquitto MQTT C++ library
 %cmake -G Ninja \
 	-DWITH_SRV:BOOL=ON \
 	-DWITH_SYSTEMD:BOOL=ON \
+	-DWITH_TESTS:BOOL=OFF \
+	-DWITH_PLUGIN_EXAMPLES:BOOL=OFF \
+	-DWITH_BUNDLED_DEPS:BOOL=OFF \
 	-DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir}
 
 # FIXME once we have the deps:
@@ -101,10 +106,18 @@ Development files for the Mosquitto MQTT C++ library
 %ninja_install -C build
 
 %files
+%{_bindir}/mosquitto_ctrl
+%{_bindir}/mosquitto_db_dump
 %{_bindir}/mosquitto_passwd
 %{_bindir}/mosquitto_pub
 %{_bindir}/mosquitto_rr
+%{_bindir}/mosquitto_signal
 %{_bindir}/mosquitto_sub
+%{_libdir}/mosquitto_acl_file.so
+%{_libdir}/mosquitto_dynamic_security.so
+%{_libdir}/mosquitto_password_file.so
+%{_libdir}/mosquitto_persist_sqlite.so
+%{_libdir}/mosquitto_sparkplug_aware.so
 %dir %{_sysconfdir}/mosquitto
 %{_sysconfdir}/mosquitto/aclfile.example
 %{_sysconfdir}/mosquitto/mosquitto.conf
@@ -113,6 +126,8 @@ Development files for the Mosquitto MQTT C++ library
 %{_sbindir}/mosquitto
 %{_mandir}/man1/mosquitto_ctrl.1*
 %{_mandir}/man1/mosquitto_ctrl_dynsec.1*
+%{_mandir}/man1/mosquitto_ctrl_shell.1*
+%{_mandir}/man1/mosquitto_signal.1*
 %{_mandir}/man1/mosquitto_passwd.1*
 %{_mandir}/man1/mosquitto_pub.1*
 %{_mandir}/man1/mosquitto_rr.1*
